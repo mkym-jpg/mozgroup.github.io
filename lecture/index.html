@@ -1,0 +1,1191 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>X×note 講義｜株式会社moz</title>
+<meta name="description" content="Xで出会い、noteで届ける。5つのアカウントで合計2億9,150万円の売上を生んだ考え方を、株式会社mozがお伝えする講義です。">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#10132B">
+<link rel="icon" href="assets/lion-mark-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<style>
+/* ============================================================
+   X×note 講義 LP（株式会社moz）
+   色・書体はコーポレートサイト(moz-group.com)と揃えている
+   ============================================================ */
+:root {
+  --ink: #10132B;
+  --ink-2: #181C3A;
+  --paper: #F6F7FA;
+  --paper-2: #EBEDF3;
+  --card: #FFFFFF;
+  --text: #1A1D33;
+  --sub: #5C5F72;
+  --gold: #B08D57;
+  --gold-soft: #CDAF7E;
+  --violet-soft: #9A92E0;
+  --note: #4E8C77;           /* note を表す緑 */
+  --line: #DFE2EA;
+  --on-ink: #F8F8FB;
+  --on-ink-sub: #A9ACC4;
+  --font-display: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-en: "Playfair Display", "Times New Roman", serif;
+  --font-body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --max: 1080px;
+  --header-h: 60px;
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.9;
+  letter-spacing: 0.03em;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: lining-nums;
+  overflow-x: clip;
+  word-break: auto-phrase;      /* 対応ブラウザでは文節で改行 */
+  line-break: strict;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+/* 紙の質感（うっすらとした粒子） */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 200; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+@media (min-width: 768px) { .wrap { padding: 0 40px; } body { font-size: 16px; } }
+
+/* 見出しの改行制御：.nw は文節のかたまり。途中で折り返さない */
+.nw { display: inline-block; }
+.sp-only { display: inline; }
+.pc-only { display: none; }
+@media (min-width: 768px) { .sp-only { display: none; } .pc-only { display: inline; } }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--header-h);
+  color: var(--on-ink);
+  transition: background .4s var(--ease), border-color .4s;
+  border-bottom: 1px solid transparent;
+}
+.site-header.is-solid { background: rgba(16,19,43,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-color: rgba(255,255,255,.06); }
+.header-inner { max-width: var(--max); height: 100%; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+@media (min-width: 768px) { .header-inner { padding: 0 40px; } }
+.brand { display: flex; align-items: flex-end; gap: 8px; }
+.brand img { height: 30px; width: auto; }
+.brand img.brand-text { height: 8px; margin-bottom: 3px; }
+.brand-sub { font-family: var(--font-en); font-size: .72rem; letter-spacing: .2em; color: var(--on-ink-sub); margin-left: 6px; padding-left: 10px; border-left: 1px solid rgba(255,255,255,.18); line-height: 1.2; }
+.site-nav { display: none; }
+@media (min-width: 960px) {
+  .site-nav { display: flex; gap: 26px; font-size: .8rem; letter-spacing: .1em; color: var(--on-ink-sub); }
+  .site-nav a { position: relative; transition: color .2s; }
+  .site-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease); }
+  .site-nav a:hover { color: var(--on-ink); }
+  .site-nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+}
+.head-cta { font-size: .78rem; letter-spacing: .08em; border: 1px solid var(--gold); padding: 7px 14px; border-radius: 2px; white-space: nowrap; transition: background .25s, color .25s; }
+.head-cta:hover { background: var(--gold); color: var(--ink); }
+
+/* ---------- 共通ボタン ---------- */
+.btn {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 56px; padding: 0 30px; border-radius: 2px;
+  font-weight: 600; letter-spacing: .08em; font-size: .95rem;
+  transition: transform .3s var(--ease), box-shadow .3s;
+}
+.btn-line { background: var(--gold); color: var(--ink); }
+.btn-line::before { /* 光が横切る */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%);
+  transform: translateX(-120%); animation: shine 4.5s 1.5s var(--ease) infinite;
+}
+@keyframes shine { 0%, 60% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+.btn-line:hover { transform: translateY(-2px); box-shadow: 0 10px 28px -10px rgba(176,141,87,.8); }
+.btn-ghost { border: 1px solid currentColor; opacity: .85; }
+.btn-ghost:hover { opacity: 1; }
+.btn .arrow { font-family: var(--font-en); transition: transform .3s var(--ease); }
+.btn:hover .arrow { transform: translateX(4px); }
+
+/* ---------- セクション共通 ---------- */
+section { position: relative; }
+.sec { padding: 96px 0; }
+@media (min-width: 768px) { .sec { padding: 140px 0; } }
+.sec-ink { background: var(--ink); color: var(--on-ink); }
+.label { display: flex; align-items: center; gap: 12px; font-family: var(--font-en); font-size: .82rem; letter-spacing: .3em; color: var(--gold); text-transform: uppercase; }
+.label::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+.label .no { color: var(--sub); letter-spacing: .1em; }
+.sec-ink .label .no { color: var(--on-ink-sub); }
+.h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.55rem, 6.4vw, 2.5rem); line-height: 1.55; letter-spacing: .04em; margin-top: 18px; text-wrap: balance; }
+.lead { margin-top: 22px; color: var(--sub); max-width: 38em; text-wrap: pretty; }
+.sec-ink .lead { color: var(--on-ink-sub); }
+.note-s { font-size: .74rem; color: var(--sub); line-height: 1.8; margin-top: 18px; }
+.sec-ink .note-s { color: var(--on-ink-sub); }
+
+/* スクロールで現れる */
+.rv { opacity: 0; transform: translateY(28px); filter: blur(6px); transition: opacity 1s var(--ease), transform 1s var(--ease), filter 1s var(--ease); transition-delay: var(--d, 0s); }
+.rv.in { opacity: 1; transform: none; filter: none; }
+
+/* ============ HERO ============ */
+.hero {
+  position: relative; min-height: 100svh; background: var(--ink); color: var(--on-ink);
+  padding: calc(var(--header-h) + 28px) 0 56px; overflow: hidden;
+  display: flex; align-items: center;
+}
+.hero::before { /* 奥にうっすら金の光 */
+  content: ""; position: absolute; width: 120vmax; height: 120vmax; left: 50%; top: 38%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(176,141,87,.16), transparent 70%);
+  pointer-events: none;
+}
+.hero-grid { position: relative; display: grid; gap: 8px; width: 100%; }
+.hero-eyebrow { font-family: var(--font-en); font-size: .8rem; letter-spacing: .32em; color: var(--gold); }
+.hero-eyebrow b { font-weight: 500; color: var(--on-ink); }
+.hero h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.2rem, 10.4vw, 4.4rem); line-height: 1.32; letter-spacing: .04em; margin-top: 16px; }
+.hero h1 .ln { display: block; overflow: hidden; padding-bottom: .06em; }
+.hero h1 .ln > span { display: inline-block; transform: translateY(105%); transition: transform 1.2s var(--ease); transition-delay: var(--d); }
+.hero.go h1 .ln > span { transform: none; }
+.hero h1 em { font-style: normal; font-family: var(--font-en); font-weight: 500; color: var(--gold-soft); letter-spacing: .02em; }
+.hero-copy { margin-top: 20px; color: var(--on-ink-sub); font-size: .95rem; text-wrap: pretty; }
+.hero-stage { position: relative; width: min(66vw, 300px); aspect-ratio: 1; margin: 0 auto -6px; }
+.hero-stage canvas { width: 100% !important; height: 100% !important; display: block; cursor: grab; }
+.hero-stage canvas:active { cursor: grabbing; }
+.hero-stage .still { position: absolute; inset: 8%; width: 84%; height: 84%; object-fit: contain; filter: invert(1) brightness(.35) contrast(1.4); mix-blend-mode: screen; opacity: 0; transition: opacity .8s; }
+.hero-stage.no-gl .still { opacity: 1; animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-10px); } }
+.hero-stage .ring { position: absolute; inset: 6%; border-radius: 50%; border: 1px solid rgba(176,141,87,.28); pointer-events: none; }
+.hero-stage .ring::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid transparent; border-top-color: var(--gold); animation: spin 9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.drag-hint { position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); font-family: var(--font-en); font-size: .68rem; letter-spacing: .3em; color: var(--on-ink-sub); white-space: nowrap; pointer-events: none; transition: opacity .6s; }
+.hero-stage.touched .drag-hint { opacity: 0; }
+
+.hero-stat { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 16px 0; border-top: 1px solid rgba(255,255,255,.12); border-bottom: 1px solid rgba(255,255,255,.12); }
+.hero-stat .k { font-size: .78rem; color: var(--on-ink-sub); letter-spacing: .1em; width: 100%; }
+.hero-stat .v { font-family: var(--font-display); font-size: clamp(1.7rem, 8vw, 2.4rem); font-weight: 600; color: var(--on-ink); letter-spacing: .02em; }
+.hero-stat .v small { font-size: .5em; margin-left: 2px; }
+.hero-stat .s { font-size: .72rem; color: var(--on-ink-sub); }
+.hero-cta { margin-top: 28px; display: grid; gap: 12px; }
+.hero-tags { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-tags li { font-size: .74rem; letter-spacing: .08em; padding: 4px 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; color: var(--on-ink-sub); }
+.hero .fade { opacity: 0; transform: translateY(16px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d); }
+.hero.go .fade { opacity: 1; transform: none; }
+.scroll-cue { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); width: 1px; height: 40px; background: rgba(255,255,255,.15); overflow: hidden; }
+.scroll-cue::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--gold); animation: cue 2.2s var(--ease) infinite; }
+@keyframes cue { to { top: 100%; } }
+
+@media (min-width: 900px) {
+  .hero-grid { grid-template-columns: 1.08fr .92fr; align-items: center; gap: 40px; }
+  .hero-text { order: 1; }
+  .hero-stage { order: 2; width: 100%; max-width: 500px; margin: 0 0 0 auto; }
+  .hero-cta { grid-template-columns: auto auto; justify-content: start; }
+  .scroll-cue { display: none; }
+}
+
+/* ============ MARQUEE ============ */
+.marquee { background: var(--ink); color: var(--on-ink); border-top: 1px solid rgba(176,141,87,.35); border-bottom: 1px solid rgba(176,141,87,.35); overflow: hidden; padding: 14px 0; }
+.marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee-track span { font-family: var(--font-en); font-style: italic; font-size: 1.05rem; letter-spacing: .08em; padding: 0 22px; white-space: nowrap; display: flex; align-items: center; gap: 44px; }
+.marquee-track span::after { content: "✳︎"; font-style: normal; color: var(--gold); font-size: .8rem; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ============ NUMBERS ============ */
+.stats { margin-top: 44px; border-top: 1px solid var(--line); }
+.stat { padding: 22px 0 20px; }
+.stat .k { font-size: .76rem; color: var(--sub); letter-spacing: .1em; }
+.stat .v { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.02rem, 4.6vw, 2.1rem); letter-spacing: 0; line-height: 1.4; margin-top: 4px; white-space: nowrap; }
+.stat.wide { border-bottom: 1px solid var(--line); }
+.stat.wide .v { font-size: clamp(2.1rem, 10.5vw, 3.8rem); color: var(--ink); }
+.stat .v small { font-size: .45em; margin-left: 3px; font-weight: 500; }
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+.stats-row .stat { padding-left: 12px; border-left: 1px solid var(--line); }
+.stats-row .stat:first-child { padding-left: 0; border-left: 0; }
+@media (min-width: 768px) { .stats-row .stat { padding-left: 24px; } .stat .k { font-size: .82rem; } }
+
+.bars { margin-top: 56px; }
+.bars ol { margin-top: 18px; display: grid; gap: 16px; }
+.bar-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; }
+.bar-row .name { font-family: var(--font-en); font-size: .85rem; letter-spacing: .14em; }
+.bar-row .amt { font-family: var(--font-display); font-weight: 600; font-size: .98rem; }
+.bar-row .amt small { font-size: .7em; }
+.bar-track { grid-column: 1 / -1; height: 10px; background: var(--paper-2); border-radius: 1px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; width: var(--w); background: var(--note); transform: scaleX(0); transform-origin: left; transition: transform 1.6s var(--ease); transition-delay: var(--d, 0s); }
+.bars.in .bar-fill { transform: scaleX(1); }
+
+/* アカウント別 */
+.ex { margin-top: 64px; }
+.ex-head h3, .bars h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; letter-spacing: .06em; }
+.ex-head p { font-size: .8rem; color: var(--sub); margin-top: 4px; }
+.ex-tabs { margin-top: 16px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.ex-tab { min-height: 46px; border: 1px solid var(--line); background: var(--card); border-radius: 2px; font-family: var(--font-en); font-size: 1.05rem; letter-spacing: .1em; transition: background .3s, color .3s, border-color .3s; }
+.ex-tab:hover { border-color: var(--ink); }
+.ex-tab[aria-selected="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.ex-tab:focus-visible, .btn:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.ex-panel { margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 22px 18px 18px; display: grid; gap: 26px; view-transition-name: ex-panel; }
+.ex-name { font-family: var(--font-en); font-size: .78rem; letter-spacing: .26em; color: var(--gold); }
+.ex-sales { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.8rem, 8.6vw, 2.6rem); line-height: 1.3; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.ex-sales small { font-size: .45em; margin-left: 3px; }
+.ex-kpis { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.ex-kpis div { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ex-kpis div:nth-child(odd) { padding-right: 12px; border-right: 1px solid var(--line); }
+.ex-kpis div:nth-child(even) { padding-left: 12px; }
+.ex-kpis dt { font-size: .72rem; color: var(--sub); }
+.ex-kpis dd { font-family: var(--font-display); font-weight: 600; font-size: 1.08rem; font-variant-numeric: tabular-nums; }
+.ex-ratios { margin-top: 16px; display: grid; gap: 10px; }
+.ex-ratios li { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: baseline; font-size: .8rem; color: var(--sub); }
+.ex-ratios small { display: block; font-size: .68rem; color: var(--sub); opacity: .8; letter-spacing: .04em; }
+.ex-ratios span:first-child { color: var(--text); }
+.ex-ratios b { font-family: var(--font-display); font-size: 1rem; color: var(--text); font-variant-numeric: tabular-nums; }
+.ex-ratios .meter { grid-column: 1 / -1; height: 4px; background: var(--paper-2); border-radius: 2px; overflow: hidden; }
+.ex-ratios .meter i { display: block; height: 100%; width: var(--w); background: var(--gold); transition: width 1s var(--ease); }
+.ex-chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: .78rem; color: var(--sub); }
+.ex-read { font-family: var(--font-display); color: var(--text); font-size: .86rem; font-variant-numeric: tabular-nums; min-height: 1.6em; }
+.ex-chart { margin-top: 8px; position: relative; touch-action: pan-y; }
+.ex-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ex-chart .bar { fill: var(--note); transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); transition: transform .9s var(--ease), opacity .2s; }
+.ex-chart.drawn .bar { transform: scaleY(1); }
+.ex-chart .bar.peak { fill: var(--gold); }
+.ex-chart .bar.dim { opacity: .35; }
+.ex-chart .grid { stroke: var(--line); stroke-width: 1; }
+.ex-chart text { font-family: var(--font-body); font-size: 10px; fill: var(--sub); }
+.ex-chart .guide { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 3; opacity: 0; }
+.ex-chart .guide.on { opacity: 1; }
+.ex-empty { border: 1px dashed var(--line); border-radius: 4px; padding: 28px 18px; font-size: .84rem; color: var(--sub); text-align: center; }
+::view-transition-old(ex-panel), ::view-transition-new(ex-panel) { animation-duration: .45s; animation-timing-function: cubic-bezier(.22,1,.36,1); }
+::view-transition-old(ex-panel) { animation-name: exOut; }
+::view-transition-new(ex-panel) { animation-name: exIn; }
+@keyframes exOut { to { opacity: 0; transform: translateY(-8px); filter: blur(4px); } }
+@keyframes exIn { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } }
+@media (min-width: 900px) {
+  .ex-panel { grid-template-columns: 300px 1fr; gap: 40px; padding: 32px; }
+  .ex-chart-wrap { border-left: 1px solid var(--line); padding-left: 40px; }
+}
+
+/* 気づき */
+.insight { margin-top: 88px; padding-top: 48px; border-top: 1px solid var(--line); }
+.ins-h { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.4rem, 6vw, 2.1rem); line-height: 1.55; margin-top: 14px; text-wrap: balance; }
+.duel { margin-top: 32px; display: grid; gap: 28px; }
+.duel-k { font-size: .8rem; color: var(--sub); letter-spacing: .08em; margin-bottom: 8px; }
+.duel-bar { display: grid; grid-template-columns: 1.4em 1fr; align-items: center; gap: 4px 10px; margin-top: 6px; }
+.duel-bar span { font-family: var(--font-en); font-size: .9rem; }
+.duel-bar i { height: 22px; width: var(--w); background: var(--ink); border-radius: 1px; transform: scaleX(0); transform-origin: left; transition: transform 1.4s var(--ease); }
+.duel-bar.b i { background: var(--note); transition-delay: .25s; }
+.duel-bar b { grid-column: 2; font-family: var(--font-display); font-weight: 600; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.duel.in .duel-bar i { transform: scaleX(1); }
+.duel-r { margin-top: 10px; font-size: .86rem; }
+.duel-r strong { font-family: var(--font-display); font-size: 1.3rem; color: var(--note); }
+.perpv { margin-top: 48px; }
+.perpv h4 { font-family: var(--font-display); font-weight: 600; font-size: 1.02rem; }
+.perpv ol { margin-top: 14px; display: grid; gap: 10px; }
+.perpv li { display: grid; grid-template-columns: 2em 1fr 4.6em; align-items: center; gap: 10px; }
+.perpv .n { font-family: var(--font-en); font-size: .9rem; }
+.perpv .t { height: 14px; background: var(--paper-2); border-radius: 1px; overflow: hidden; }
+.perpv .t i { display: block; height: 100%; width: var(--w); background: var(--sub); transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--ease); transition-delay: var(--d); }
+.perpv li.top .t i { background: var(--gold); }
+.perpv.in .t i { transform: scaleX(1); }
+.perpv .v { text-align: right; font-family: var(--font-display); font-weight: 600; font-size: .92rem; font-variant-numeric: tabular-nums; }
+@media (min-width: 900px) {
+  .insight { display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px; }
+  .insight > .label, .insight > .ins-h, .insight > .lead { grid-column: 1; }
+  .duel { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; }
+  .perpv { grid-column: 1; }
+}
+
+/* ============ PHILOSOPHY ============ */
+.philo { overflow: hidden; }
+.philo-en { font-family: var(--font-en); font-style: italic; font-weight: 400; font-size: clamp(2.7rem, 13vw, 6.4rem); line-height: 1.05; letter-spacing: -.01em; margin-top: 28px; color: var(--on-ink); }
+.philo-en span { color: var(--gold); }
+.philo-ja { font-family: var(--font-display); font-size: 1rem; letter-spacing: .3em; color: var(--on-ink-sub); margin-top: 12px; }
+.hl { margin-top: 56px; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.35rem, 6vw, 2.2rem); line-height: 1.8; letter-spacing: .04em; }
+.hl .c { color: rgba(248,248,251,.16); transition: color .35s; }
+.hl .c.on { color: var(--on-ink); }
+.hl .c.on.g { color: var(--gold-soft); }
+.philo-body { margin-top: 40px; display: grid; gap: 28px; }
+.philo-body p { color: var(--on-ink-sub); text-wrap: pretty; }
+.philo-quote { border-left: 1px solid var(--gold); padding: 4px 0 4px 20px; }
+.philo-quote p:first-child { font-family: var(--font-display); color: var(--on-ink); font-size: 1.1rem; line-height: 1.9; }
+.philo-quote p + p { font-size: .78rem; margin-top: 8px; }
+.philo-lion { position: absolute; right: -18vw; bottom: -6vw; width: 70vw; max-width: 560px; opacity: .07; pointer-events: none; will-change: transform; }
+@media (min-width: 900px) { .philo-body { grid-template-columns: 1fr 1fr; gap: 56px; } .philo-lion { right: -4vw; } }
+
+/* ============ WHY X×note ============ */
+.roles { margin-top: 44px; display: grid; gap: 14px; }
+.role { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 24px 22px; position: relative; overflow: hidden; }
+.role .mark { font-family: var(--font-en); font-size: 2.6rem; line-height: 1; font-weight: 500; }
+.role .mark small { font-size: .9rem; letter-spacing: .14em; color: var(--sub); margin-left: 10px; font-family: var(--font-body); font-weight: 400; vertical-align: middle; }
+.role h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; margin-top: 14px; }
+.role p { margin-top: 8px; color: var(--sub); font-size: .92rem; }
+.role.note .mark { color: var(--note); }
+.role::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--ink); transform: scaleY(0); transform-origin: top; transition: transform 1.1s var(--ease) .3s; }
+.role.note::after { background: var(--note); }
+.role.in::after { transform: none; }
+.flow { margin-top: 64px; position: relative; padding-left: 34px; }
+.flow-line { position: absolute; left: 9px; top: 8px; bottom: 8px; width: 1px; background: var(--line); }
+.flow-line i { position: absolute; inset: 0; background: var(--gold); transform-origin: top; transform: scaleY(var(--p, 0)); }
+.flow li { position: relative; padding-bottom: 30px; }
+.flow li:last-child { padding-bottom: 0; }
+.flow li::before { content: ""; position: absolute; left: -30px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 1px solid var(--sub); transition: background .4s, border-color .4s, box-shadow .4s; }
+.flow li.on::before { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 5px rgba(176,141,87,.18); }
+.flow .where { font-family: var(--font-en); font-size: .72rem; letter-spacing: .24em; color: var(--sub); }
+.flow .where.x { color: var(--ink); } .flow .where.n { color: var(--note); }
+.flow h4 { font-family: var(--font-display); font-weight: 600; font-size: 1.08rem; margin-top: 2px; }
+.flow p { font-size: .88rem; color: var(--sub); margin-top: 4px; }
+.flow li.loop h4 { color: var(--gold); }
+@media (min-width: 900px) {
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+  .why-left { position: sticky; top: calc(var(--header-h) + 40px); }
+  .flow { margin-top: 8px; }
+}
+
+/* ============ FOR YOU ============ */
+.pains { margin-top: 40px; display: grid; gap: 12px; }
+.pain { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: start; padding: 22px 0; border-top: 1px solid var(--line); }
+.pain:last-child { border-bottom: 1px solid var(--line); }
+.pain .n { font-family: var(--font-en); font-size: 1.6rem; line-height: 1.2; color: var(--gold); grid-row: span 2; min-width: 2ch; }
+.pain h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.08rem; line-height: 1.6; }
+.pain p { font-size: .88rem; color: var(--sub); }
+.foryou-end { margin-top: 32px; font-family: var(--font-display); font-size: 1.05rem; line-height: 1.9; }
+.foryou-end em { font-style: normal; background: linear-gradient(transparent 62%, rgba(176,141,87,.32) 62%); background-size: 0 100%; background-repeat: no-repeat; transition: background-size 1.4s var(--ease) .5s; }
+.foryou-end.in em { background-size: 100% 100%; }
+@media (min-width: 768px) { .pains { grid-template-columns: 1fr 1fr; column-gap: 40px; } .pain:nth-last-child(2) { border-bottom: 1px solid var(--line); } }
+
+/* ============ PROGRAM（重なっていくカード） ============ */
+.program { background: var(--paper-2); }
+.stack { margin-top: 44px; display: grid; gap: 18px; }
+.stack-card {
+  position: sticky; top: calc(var(--header-h) + 16px + var(--i) * 10px);
+  background: var(--ink); color: var(--on-ink); border-radius: 6px; padding: 28px 22px 30px;
+  box-shadow: 0 -10px 30px -18px rgba(0,0,0,.5);
+  transform-origin: top center; transition: transform .4s linear, filter .4s linear;
+  min-height: 300px;
+}
+.stack-card:nth-child(even) { background: var(--ink-2); }
+.stack-card.closing { background: var(--gold); color: var(--ink); }
+.part { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--font-en); letter-spacing: .26em; font-size: .78rem; color: var(--gold); }
+.closing .part { color: var(--ink); }
+.part b { font-size: 2.4rem; font-weight: 400; letter-spacing: 0; font-style: italic; color: rgba(248,248,251,.18); line-height: 1; }
+.closing .part b { color: rgba(16,19,43,.22); }
+.stack-card h3 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.25rem, 5.4vw, 1.6rem); line-height: 1.55; margin-top: 10px; }
+.stack-card > p { margin-top: 10px; color: var(--on-ink-sub); font-size: .9rem; }
+.closing > p { color: rgba(16,19,43,.75); }
+.stack-card ul { margin-top: 16px; display: grid; gap: 8px; }
+.stack-card li { position: relative; padding-left: 18px; font-size: .9rem; }
+.stack-card li::before { content: ""; position: absolute; left: 0; top: .85em; width: 8px; height: 1px; background: var(--gold); }
+.closing li::before { background: var(--ink); }
+.src { margin-top: 18px; font-size: .72rem; letter-spacing: .06em; color: var(--on-ink-sub); }
+.closing .src { color: rgba(16,19,43,.6); }
+@media (min-width: 768px) { .stack-card { padding: 40px 44px; min-height: 280px; } .stack-card ul { grid-template-columns: 1fr 1fr; column-gap: 28px; } }
+
+/* ============ TAKE HOME ============ */
+.takes { margin-top: 40px; display: grid; gap: 14px; counter-reset: t; }
+.take { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 22px; display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; }
+.take .n { font-family: var(--font-en); font-size: .8rem; letter-spacing: .1em; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--gold); color: var(--gold); }
+.take h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.02rem; line-height: 1.6; }
+.take p { font-size: .86rem; color: var(--sub); margin-top: 4px; }
+@media (min-width: 900px) { .takes { grid-template-columns: repeat(3, 1fr); } .take { grid-template-columns: 1fr; } }
+
+/* ============ SPEAKER ============ */
+.speaker-card { margin-top: 44px; display: grid; gap: 28px; }
+.sp-visual { position: relative; aspect-ratio: 4/5; max-width: 360px; width: 100%; border-radius: 4px; overflow: hidden; background: var(--paper-2); }
+.sp-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sp-visual .avatar { position: absolute; left: 50%; top: 46%; width: 56%; transform: translate(-50%, -50%); fill: #C6CAD6; }
+.sp-visual .cap { position: absolute; left: 18px; bottom: 16px; font-family: var(--font-en); font-size: .7rem; letter-spacing: .3em; color: var(--gold); }
+.sp-role { font-size: .82rem; color: var(--on-ink-sub); letter-spacing: .1em; }
+.sp-name { font-family: var(--font-display); font-weight: 600; font-size: 1.9rem; letter-spacing: .14em; margin-top: 4px; }
+.sp-name small { display: block; font-family: var(--font-en); font-size: .78rem; letter-spacing: .3em; color: var(--gold); font-weight: 400; }
+.sp-quote { margin-top: 22px; font-family: var(--font-display); font-size: 1.12rem; line-height: 1.95; color: var(--on-ink); }
+.sp-quote::before { content: "“"; display: block; font-family: var(--font-en); font-size: 3rem; line-height: .8; color: var(--gold); height: 26px; }
+.sp-bio { margin-top: 20px; display: grid; gap: 12px; color: var(--on-ink-sub); font-size: .9rem; }
+.sp-bio p { text-wrap: pretty; }
+.timeline { margin-top: 24px; border-top: 1px solid rgba(255,255,255,.1); }
+.timeline li { display: grid; grid-template-columns: 6.5em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.1); font-size: .86rem; }
+.timeline time { font-family: var(--font-en); color: var(--gold); letter-spacing: .06em; }
+@media (min-width: 900px) { .speaker-card { grid-template-columns: 360px 1fr; gap: 64px; align-items: start; } }
+
+/* ============ AFTER（ロードマップ） ============ */
+.road { margin-top: 44px; }
+.road-bar { position: relative; height: 2px; background: var(--line); }
+.road-bar i { position: absolute; inset: 0; background: linear-gradient(90deg, var(--gold), var(--note)); transform: scaleX(0); transform-origin: left; transition: transform 2.2s var(--ease) .2s; }
+.road.in .road-bar i { transform: scaleX(1); }
+.road-ticks { display: flex; justify-content: space-between; font-family: var(--font-en); font-size: .78rem; color: var(--sub); margin-top: 8px; }
+.road-ticks span:nth-child(2) { margin-left: 4%; } /* 20% の位置の近く */
+.phases { margin-top: 24px; display: grid; gap: 12px; }
+.phase { border: 1px solid var(--line); background: var(--card); border-radius: 4px; padding: 20px 20px 22px; }
+.phase .rng { font-family: var(--font-en); color: var(--gold); letter-spacing: .1em; font-size: .9rem; }
+.phase h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; margin-top: 2px; }
+.phase p { font-size: .86rem; color: var(--sub); margin-top: 6px; }
+.phase .step { display: inline-block; margin-top: 12px; font-size: .74rem; letter-spacing: .08em; padding: 3px 10px; border-radius: 999px; background: var(--paper-2); }
+@media (min-width: 900px) { .phases { grid-template-columns: 2fr 5fr 3fr; } }
+
+/* ============ FAQ ============ */
+.faq { margin-top: 40px; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); interpolate-size: allow-keywords; }
+.faq summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: start; padding: 22px 0; font-weight: 600; line-height: 1.7; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq .q { font-family: var(--font-en); color: var(--gold); font-size: 1.1rem; line-height: 1.5; }
+.faq .pm { width: 14px; height: 14px; position: relative; margin-top: 6px; }
+.faq .pm::before, .faq .pm::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--text); transition: transform .4s var(--ease); }
+.faq .pm::after { transform: rotate(90deg); }
+.faq details[open] .pm::after { transform: rotate(0); }
+.faq details::details-content { block-size: 0; overflow: hidden; transition: block-size .5s var(--ease), content-visibility .5s allow-discrete; }
+.faq details[open]::details-content { block-size: auto; }
+.faq .a { padding: 0 28px 22px 34px; color: var(--sub); font-size: .92rem; }
+
+/* ============ EVENT DATA ============ */
+.data { margin-top: 36px; border-top: 1px solid var(--line); }
+.data div { display: grid; grid-template-columns: 6em 1fr; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
+.data dt { color: var(--sub); font-size: .82rem; padding-top: 2px; }
+@media (min-width: 768px) { .data div { grid-template-columns: 10em 1fr; } }
+
+/* ============ CLOSING ============ */
+.closing-sec { position: relative; background: #fff; color: var(--text); overflow: hidden; text-align: center; padding: 110px 0 120px; }
+.closing-sec .big-lion { width: min(64vw, 320px); margin: 0 auto; mix-blend-mode: multiply; animation: float 7s ease-in-out infinite; }
+.closing-sec h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 6.6vw, 2.5rem); line-height: 1.6; margin-top: 18px; text-wrap: balance; }
+.closing-sec p { margin-top: 18px; color: var(--sub); }
+.closing-sec .btn { margin-top: 32px; width: min(100%, 360px); }
+.closing-sec .en { font-family: var(--font-en); font-style: italic; color: var(--gold); letter-spacing: .1em; margin-top: 28px; }
+
+/* ============ FOOTER ============ */
+footer { background: #0B0D20; color: var(--on-ink-sub); padding: 40px 0 120px; font-size: .78rem; }
+@media (min-width: 768px) { footer { padding-bottom: 48px; } }
+footer .f-inner { display: grid; gap: 18px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+footer a:hover { color: var(--on-ink); }
+footer small { font-family: var(--font-en); letter-spacing: .12em; }
+
+/* ============ スマホ下部の固定ボタン ============ */
+.sticky-cta {
+  position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 90;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: rgba(16,19,43,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  color: var(--on-ink); border: 1px solid rgba(176,141,87,.4); border-radius: 4px; padding: 10px 10px 10px 16px;
+  transform: translateY(140%); transition: transform .6s var(--ease);
+}
+.sticky-cta.show { transform: none; }
+.sticky-cta p { font-size: .74rem; line-height: 1.5; color: var(--on-ink-sub); }
+.sticky-cta p b { display: block; color: var(--on-ink); font-size: .86rem; font-weight: 600; }
+.sticky-cta a { flex-shrink: 0; background: var(--gold); color: var(--ink); font-weight: 600; font-size: .84rem; letter-spacing: .06em; padding: 11px 16px; border-radius: 2px; }
+@media (min-width: 768px) { .sticky-cta { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+  .rv { opacity: 1; transform: none; filter: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="header">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="株式会社moz">
+      <img src="assets/lion-mark-white.png" alt="">
+      <img class="brand-text" src="assets/moz-text-white.png" alt="moz">
+      <span class="brand-sub">X × note</span>
+    </a>
+    <nav class="site-nav" aria-label="ページ内">
+      <a href="#numbers">実績</a>
+      <a href="#philosophy">理念</a>
+      <a href="#why">X×note</a>
+      <a href="#program">講義内容</a>
+      <a href="#speaker">講師</a>
+      <a href="#faq">Q&amp;A</a>
+    </nav>
+    <a class="head-cta" href="https://lin.ee/wGe7asY" target="_blank" rel="noopener">LINEで受け取る</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-stage" id="heroStage" aria-hidden="false">
+      <div class="ring"></div>
+      <img class="still" src="assets/lion-still.png" alt="mozのライオン">
+    </div>
+    <div class="hero-text">
+      <p class="hero-eyebrow fade" style="--d:.1s">moz ONLINE LECTURE ― <b>X × note</b></p>
+      <h1>
+        <span class="ln"><span style="--d:.2s"><em>X</em>で出会い、</span></span>
+        <span class="ln"><span style="--d:.34s"><em>note</em>で届ける。</span></span>
+      </h1>
+      <p class="hero-copy fade" style="--d:.7s">
+        <span class="nw">売れる文章を探す前に、</span><span class="nw">「ありがとう」が集まる</span><span class="nw">お店をつくる。</span><br>
+        <span class="nw">mozが大切にしてきた</span><span class="nw">X×noteの考え方を、</span><span class="nw">実際の数字とともにお話しします。</span>
+      </p>
+      <div class="hero-stat fade" style="--d:.85s">
+        <span class="k">5つのアカウント　売上の合計（全期間）</span>
+        <span class="v"><span data-count="291500542" data-format="oku">2億9,150万</span><small>円</small></span>
+        <span class="s">※売上は利益ではありません。詳しくは下記の注記をご覧ください。</span>
+      </div>
+      <div class="hero-cta fade" style="--d:1s">
+        <a class="btn btn-line" href="https://lin.ee/wGe7asY" target="_blank" rel="noopener">公式LINEで講義の案内を受け取る <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="#numbers">実績を見る <span class="arrow">↓</span></a>
+      </div>
+      <ul class="hero-tags fade" style="--d:1.1s">
+        <li>はじめての方も</li><li>X×note</li><li>無理な勧誘なし</li>
+      </ul>
+    </div>
+  </div>
+  <span class="scroll-cue" aria-hidden="true"></span>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Beyond Gratitude.</span><span>X × note</span><span>ありがとうのその先へ</span><span>Your account is a store.</span>
+    <span>Beyond Gratitude.</span><span>X × note</span><span>ありがとうのその先へ</span><span>Your account is a store.</span>
+  </div>
+</div>
+
+<!-- ============ NUMBERS ============ -->
+<section class="sec" id="numbers">
+  <div class="wrap">
+    <p class="label rv">Numbers <span class="no">01</span></p>
+    <h2 class="h2 rv" style="--d:.08s"><span class="nw">数字は、</span><span class="nw">ありがとうの</span><span class="nw">積み重ね。</span></h2>
+    <p class="lead rv" style="--d:.16s">mozに関わる5つのアカウントの、Xアナリティクス（全期間）の数字をもとにまとめました。目標として掲げるためではなく、考え方を伝える材料としてお見せします。</p>
+
+    <div class="stats">
+      <div class="stat wide rv">
+        <p class="k">売上（5アカウント合計）</p>
+        <p class="v"><span data-count="291500542">291,500,542</span><small>円</small></p>
+      </div>
+      <div class="stats-row">
+      <div class="stat rv" style="--d:.05s">
+        <p class="k">インプレッション</p>
+        <p class="v"><span data-count="9596673">9,596,673</span></p>
+      </div>
+      <div class="stat rv" style="--d:.1s">
+        <p class="k">ページビュー</p>
+        <p class="v"><span data-count="4759860">4,759,860</span></p>
+      </div>
+      <div class="stat rv" style="--d:.15s">
+        <p class="k">スキ</p>
+        <p class="v"><span data-count="68776">68,776</span></p>
+      </div>
+      </div>
+    </div>
+
+    <div class="bars rv" id="bars">
+      <h3>アカウント別の売上</h3>
+      <ol>
+        <li class="bar-row"><span class="name">ACCOUNT A</span><span class="amt">132,308,298<small>円</small></span><span class="bar-track"><span class="bar-fill" style="--w:100%"></span></span></li>
+        <li class="bar-row"><span class="name">ACCOUNT B</span><span class="amt">117,442,464<small>円</small></span><span class="bar-track"><span class="bar-fill" style="--w:88.8%;--d:.12s"></span></span></li>
+        <li class="bar-row"><span class="name">ACCOUNT C</span><span class="amt">19,590,980<small>円</small></span><span class="bar-track"><span class="bar-fill" style="--w:14.8%;--d:.24s"></span></span></li>
+        <li class="bar-row"><span class="name">ACCOUNT D</span><span class="amt">11,365,320<small>円</small></span><span class="bar-track"><span class="bar-fill" style="--w:8.6%;--d:.36s"></span></span></li>
+        <li class="bar-row"><span class="name">ACCOUNT E</span><span class="amt">10,793,480<small>円</small></span><span class="bar-track"><span class="bar-fill" style="--w:8.2%;--d:.48s"></span></span></li>
+      </ol>
+    </div>
+
+    <!-- アカウント別：タブで切り替え -->
+    <div class="ex" id="ex">
+      <div class="ex-head rv">
+        <h3>アカウントごとに見る</h3>
+        <p>タブを切り替えると、数字と月ごとのインプレッションが変わります。</p>
+      </div>
+      <div class="ex-tabs rv" role="tablist" aria-label="アカウント">
+        <button class="ex-tab" role="tab" id="tab-A" aria-selected="true" data-id="A">A</button>
+        <button class="ex-tab" role="tab" id="tab-B" aria-selected="false" data-id="B">B</button>
+        <button class="ex-tab" role="tab" id="tab-C" aria-selected="false" data-id="C">C</button>
+        <button class="ex-tab" role="tab" id="tab-D" aria-selected="false" data-id="D">D</button>
+        <button class="ex-tab" role="tab" id="tab-E" aria-selected="false" data-id="E">E</button>
+      </div>
+      <div class="ex-panel rv" role="tabpanel" id="exPanel" aria-live="polite">
+        <div class="ex-main">
+          <p class="ex-name" id="exName">ACCOUNT A</p>
+          <p class="ex-sales"><span id="exSales">132,308,298</span><small>円</small></p>
+          <dl class="ex-kpis" id="exKpis"></dl>
+          <ul class="ex-ratios" id="exRatios"></ul>
+        </div>
+        <div class="ex-chart-wrap">
+          <div class="ex-chart-head">
+            <p>月ごとのインプレッション</p>
+            <p class="ex-read" id="exRead"></p>
+          </div>
+          <div class="ex-chart" id="exChart"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 気づき：見られた数より、深く届いた数 -->
+    <div class="insight">
+      <p class="label rv" style="margin-top:0">Insight</p>
+      <h3 class="ins-h rv"><span class="nw">見られた数より、</span><span class="nw">深く届いた数。</span></h3>
+      <p class="lead rv">ACCOUNT B のインプレッションは、A の約6割です。それでも売上は A の約9割に届いています。数字を大きくすることより、届いた一人に深く役立つことが売上につながっています。</p>
+
+      <div class="duel rv" id="duel">
+        <div class="duel-row">
+          <p class="duel-k">インプレッション</p>
+          <div class="duel-bar"><span>A</span><i style="--w:100%"></i><b>501万</b></div>
+          <div class="duel-bar b"><span>B</span><i style="--w:57.8%"></i><b>290万</b></div>
+          <p class="duel-r">B は A の <strong>58%</strong></p>
+        </div>
+        <div class="duel-row">
+          <p class="duel-k">売上</p>
+          <div class="duel-bar"><span>A</span><i style="--w:100%"></i><b>1億3,231万円</b></div>
+          <div class="duel-bar b"><span>B</span><i style="--w:88.8%"></i><b>1億1,744万円</b></div>
+          <p class="duel-r">B は A の <strong>89%</strong></p>
+        </div>
+      </div>
+
+      <div class="perpv rv" id="perpv">
+        <h4>1ページビューあたりの売上</h4>
+        <ol id="perpvList"></ol>
+        <p class="note-s" style="margin-top:10px">売上 ÷ ページビューで計算しています。</p>
+      </div>
+    </div>
+
+    <p class="note-s">※ 数値は各アカウントのXアナリティクス（全期間・2026年12月時点）の表示をもとにしています。<br>※ 月ごとのインプレッションは、アナリティクスのグラフから読み取った概算です（A〜Cのみ）。<br>※ 売上は手数料・経費などを差し引く前の金額で、利益ではありません。<br>※ 同じ成果が出ることを約束するものではありません。</p>
+  </div>
+</section>
+
+<!-- ============ PHILOSOPHY ============ -->
+<section class="sec sec-ink philo" id="philosophy">
+  <img class="philo-lion" id="philoLion" src="assets/lion-still.png" alt="" aria-hidden="true" style="filter:invert(1);mix-blend-mode:screen">
+  <div class="wrap" style="position:relative">
+    <p class="label rv">Philosophy <span class="no">02</span></p>
+    <p class="philo-en rv" style="--d:.08s">Beyond<br><span>Gratitude.</span></p>
+    <p class="philo-ja rv" style="--d:.16s">ありがとうのその先へ</p>
+
+    <p class="hl" id="hl">一つの出会いが、悩みを解決に導き、<em class="g">人生を前へ進める力</em>になる。</p>
+
+    <div class="philo-body">
+      <p class="rv">株式会社mozは、SNSコンサルティングを通じて出会った方の人生を変えることを目指す会社です。私たちが増やしたいのは、フォロワーの数ではなく「mozに出会えてよかった」と思ってくださる方の数です。<br><br>Xもnoteも、そのための道具にすぎません。目の前の一人の困りごとに向き合い、解決し、「ありがとう」をいただく。売上は、その積み重ねの先にあると考えています。</p>
+      <div class="philo-quote rv" style="--d:.1s">
+        <p>ありがとうを集められる人こそ、<br>幸せになれる人。<br>世界中の「ありがとう」を集めたい。</p>
+        <p>― 株式会社moz 代表取締役　斎藤瑞樹</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY X×note ============ -->
+<section class="sec" id="why">
+  <div class="wrap why-grid">
+    <div class="why-left">
+      <p class="label rv">Why X × note <span class="no">03</span></p>
+      <h2 class="h2 rv" style="--d:.08s"><span class="nw">Xは入口、</span><span class="nw">noteは商品棚。</span></h2>
+      <p class="lead rv" style="--d:.16s">SNSのアカウントは「お店」です。通りがかった人が足を止め、のぞき、相談し、買って、また来てくれる。Xとnoteは、それぞれ別の役割を持っています。</p>
+      <div class="roles">
+        <div class="role rv">
+          <p class="mark">X<small>出会う場所</small></p>
+          <h3>信頼が生まれる入口</h3>
+          <p>日々の投稿と交流で、あなたが「何を相談される人か」を知ってもらう。売り込む場所ではなく、覚えてもらう場所。</p>
+        </div>
+        <div class="role note rv" style="--d:.08s">
+          <p class="mark">note<small>届ける場所</small></p>
+          <h3>価値を手渡す商品棚</h3>
+          <p>Xでは書ききれない考え方や手順を、まとまった形で届ける。読んだ人が「できるようになる」ことが価値になる。</p>
+        </div>
+      </div>
+    </div>
+
+    <ol class="flow" id="flow">
+      <span class="flow-line" aria-hidden="true"><i></i></span>
+      <li><p class="where x">X</p><h4>投稿で、足を止めてもらう</h4><p>相手の困りごとに触れる投稿で「この人の話を聞きたい」と思ってもらう。</p></li>
+      <li><p class="where x">X</p><h4>プロフィールで、お店を知ってもらう</h4><p>誰の、どんな悩みを、どう前に進める人なのかが一目でわかる状態に。</p></li>
+      <li><p class="where x">X</p><h4>交流で、声を聞く</h4><p>興味・質問・共感。交流で終わらせず、相手の本当の困りごとを知る。</p></li>
+      <li><p class="where n">note</p><h4>無料の記事で、考え方を手渡す</h4><p>まずは役に立つ一本を。信頼が「次も読みたい」に変わる。</p></li>
+      <li><p class="where n">note</p><h4>有料の記事で、約束を果たす</h4><p>聞いた声に応える内容を、商品として届ける。</p></li>
+      <li class="loop"><p class="where">X ← note</p><h4>「ありがとう」が、次の出会いを連れてくる</h4><p>感想や紹介がXに戻り、新しい人がお店をのぞきに来る。この循環をつくることが土台です。</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ FOR YOU ============ -->
+<section class="sec" id="foryou" style="padding-top:0">
+  <div class="wrap">
+    <p class="label rv">For You <span class="no">04</span></p>
+    <h2 class="h2 rv" style="--d:.08s"><span class="nw">こんなところで、</span><span class="nw">止まっていませんか。</span></h2>
+    <ul class="pains">
+      <li class="pain rv"><span class="n">01</span><h3>フォロワーは増えたのに、売れない</h3><p>数字は伸びているのに、相談や購入につながらない。</p></li>
+      <li class="pain rv" style="--d:.06s"><span class="n">02</span><h3>交流はあるのに、お客さまにならない</h3><p>リプライやいいねのやり取りで終わってしまう。</p></li>
+      <li class="pain rv" style="--d:.12s"><span class="n">03</span><h3>noteに何を書けばいいかわからない</h3><p>書きたいことはあっても、誰に何を届けるのかが定まらない。</p></li>
+      <li class="pain rv" style="--d:.18s"><span class="n">04</span><h3>ひとりで迷って、続かない</h3><p>正解がわからないまま発信を続けるのがつらい。</p></li>
+    </ul>
+    <p class="foryou-end rv">X・noteの経験がなくても大丈夫です。<br><em>大切なのは、文章のうまさより「誰のありがとうを集めるか」。</em></p>
+  </div>
+</section>
+
+<!-- ============ PROGRAM ============ -->
+<section class="sec program" id="program">
+  <div class="wrap">
+    <p class="label rv">Program <span class="no">05</span></p>
+    <h2 class="h2 rv" style="--d:.08s">講義の内容</h2>
+    <p class="lead rv" style="--d:.16s">mozのセミナーで実際に使っている考え方を、X×noteに絞ってお話しします。</p>
+
+    <div class="stack" id="stack">
+      <article class="stack-card" style="--i:0">
+        <p class="part">PART 1 <b>01</b></p>
+        <h3><span class="nw">アカウントは</span><span class="nw">「お店」である</span></h3>
+        <p>Xを、売り込む場所ではなく「入りたくなるお店」として設計し直します。</p>
+        <ul><li>マーケティングの本質と、お店の考え方</li><li>何を相談される人かを決める</li><li>届くプロフィールの組み立て方</li><li>足を止めてもらう投稿の型</li></ul>
+        <p class="src">関連資料：マーケティングの本質 ／ 届くプロフィール</p>
+      </article>
+      <article class="stack-card" style="--i:1">
+        <p class="part">PART 2 <b>02</b></p>
+        <h3><span class="nw">交流で終わる人、</span><span class="nw">顧客につながる人</span></h3>
+        <p>いいねやリプライを「相談」に変える、声の聞き方を扱います。</p>
+        <ul><li>興味・質問・共感の三つの流れ</li><li>相手の困りごとを言葉にしてもらう</li><li>押し売りにならないテストクロージング</li><li>XとThreadsでの交流の違い</li></ul>
+        <p class="src">関連資料：ありがとうを集める営業 ／ SNS交流を顧客につなげる本質</p>
+      </article>
+      <article class="stack-card" style="--i:2">
+        <p class="part">PART 3 <b>03</b></p>
+        <h3><span class="nw">noteで、</span><span class="nw">約束を果たす</span></h3>
+        <p>聞いた声を、読んだ人が「できるようになる」noteに落とし込みます。</p>
+        <ul><li>無料記事と有料記事の役割分担</li><li>価格と内容の考え方</li><li>30日で一本を届けるローンチ設計</li><li>感想を次の出会いにつなげる</li></ul>
+        <p class="src">関連資料：note販売ノウハウ 30日ローンチ完全設計</p>
+      </article>
+      <article class="stack-card closing" style="--i:3">
+        <p class="part">CLOSING <b>04</b></p>
+        <h3><span class="nw">自分の一歩を</span><span class="nw">決める</span></h3>
+        <p>講義の最後に、明日からやることを一つだけ決めます。</p>
+        <ul><li>自分のお店の「看板」を一行で書く</li><li>最初に「ありがとう」をもらいたい一人を決める</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TAKE HOME ============ -->
+<section class="sec" id="takehome">
+  <div class="wrap">
+    <p class="label rv">Take Home <span class="no">06</span></p>
+    <h2 class="h2 rv" style="--d:.08s"><span class="nw">講義のあと、</span><span class="nw">手元に残るもの</span></h2>
+    <div class="takes">
+      <div class="take rv"><span class="n">01</span><div><h3>自分のお店の設計メモ</h3><p>誰の、どんな悩みを、どう前に進めるのか。Xとnoteの役割を一枚に整理します。</p></div></div>
+      <div class="take rv" style="--d:.08s"><span class="n">02</span><div><h3>交流で使える「問いかけ」</h3><p>相手の困りごとを自然に聞くための、明日から使える質問。</p></div></div>
+      <div class="take rv" style="--d:.16s"><span class="n">03</span><div><h3>「明日、これをする」</h3><p>講義の最後に決めた一つの行動。迷ったときに戻ってこられる場所になります。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPEAKER ============ -->
+<section class="sec sec-ink" id="speaker">
+  <div class="wrap">
+    <p class="label rv">Speaker <span class="no">07</span></p>
+    <h2 class="h2 rv" style="--d:.08s">講師</h2>
+    <div class="speaker-card">
+      <div class="sp-visual rv">
+        <!-- 仮のアイコン。講師の写真が届いたら <img src="assets/speaker.jpg" alt="斎藤瑞樹"> に差し替える -->
+        <svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="講師の写真（準備中）">
+          <circle cx="60" cy="46" r="22"/>
+          <path d="M18 112c0-24 19-40 42-40s42 16 42 40z"/>
+        </svg>
+        <span class="cap">PHOTO COMING SOON</span>
+      </div>
+      <div class="rv" style="--d:.1s">
+        <p class="sp-role">株式会社moz　代表取締役</p>
+        <p class="sp-name"><small>MIZUKI SAITO</small>斎藤瑞樹</p>
+        <p class="sp-quote">事業は、やってみせて証明するもの。<br>ありがとうを集められる人こそ、<br class="pc-only">幸せになれると信じています。</p>
+        <div class="sp-bio">
+          <p>JAでの保険営業で県1位を経験。人の困りごとに向き合い「ありがとう」をいただくことが、そのまま成果につながることを学ぶ。</p>
+          <p>その後、SNSとnoteを使った発信と販売を自ら実践し、2026年4月に株式会社mozを設立。グループ・チーム・個別のSNSコンサルティングとセミナーを提供している。</p>
+        </div>
+        <ul class="timeline">
+          <li><time>2026.04</time><span>株式会社moz 設立</span></li>
+          <li><time>2026.08</time><span>SNSコンサルティング・セミナーの提供を開始</span></li>
+          <li><time>2026.09</time><span>本店所在地を移転</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AFTER ============ -->
+<section class="sec" id="after">
+  <div class="wrap">
+    <p class="label rv">After the Lecture <span class="no">08</span></p>
+    <h2 class="h2 rv" style="--d:.08s"><span class="nw">講義のあとも、</span><span class="nw">0から100%まで。</span></h2>
+    <p class="lead rv" style="--d:.16s">もっと深く取り組みたい方には、mozのコンサルティングで伴走します。講義を受けたからといって、お申し込みをお願いすることはありません。</p>
+    <div class="road rv" id="road">
+      <div class="road-bar"><i></i></div>
+      <div class="road-ticks"><span>0%</span><span>20%</span><span>70%</span><span>100%</span></div>
+      <div class="phases">
+        <div class="phase"><p class="rng">0 – 20%</p><h3>基盤構築</h3><p>マーケティングの基礎、アカウント設計、発信の習慣づくり。</p><span class="step">STEP 01 グループコンサル</span></div>
+        <div class="phase"><p class="rng">20 – 70%</p><h3>販売の仕組み構築</h3><p>SNS営業、アポイント、成約、商品設計まで。noteは商品の一例です。</p><span class="step">STEP 02 セルコンサル</span></div>
+        <div class="phase"><p class="rng">70 – 100%</p><h3>事業化</h3><p>コンテンツ制作、チームと仕組みづくり、法人化を目指す。</p><span class="step">STEP 03 個別コンサル</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <p class="label rv">Q&amp;A <span class="no">09</span></p>
+    <h2 class="h2 rv" style="--d:.08s">ご参加の前に</h2>
+    <div class="faq rv" style="--d:.12s">
+      <details><summary><span class="q">Q</span><span>XもnoteもはじめてでもOKですか？</span><span class="pm"></span></summary><p class="a">はい、大丈夫です。アカウントを持っていない方にもわかるよう、考え方からお話しします。</p></details>
+      <details><summary><span class="q">Q</span><span>2億9,150万円は利益ですか？</span><span class="pm"></span></summary><p class="a">いいえ、売上です。5つのアカウントのアナリティクスに表示された売上の合計で、手数料や経費を差し引く前の金額です。</p></details>
+      <details><summary><span class="q">Q</span><span>参加すれば同じように売れますか？</span><span class="pm"></span></summary><p class="a">同じ成果を約束するものではありません。講義では、数字の裏側にある考え方と、最初の一歩の決め方をお伝えします。</p></details>
+      <details><summary><span class="q">Q</span><span>講義のあとに勧誘はありますか？</span><span class="pm"></span></summary><p class="a">無理な勧誘はいたしません。もっと深く学びたい方にだけ、コンサルティングのご案内をしています。</p></details>
+      <details><summary><span class="q">Q</span><span>日時や参加方法はどこで確認できますか？</span><span class="pm"></span></summary><p class="a">公式LINEでご案内しています。友だち追加のうえ、メッセージをお送りください。</p></details>
+    </div>
+
+    <h3 class="h2 rv" style="font-size:1.3rem;margin-top:72px">開催概要</h3>
+    <dl class="data rv">
+      <div><dt>演題</dt><dd>Xで出会い、noteで届ける。― moz の X×note 講義</dd></div>
+      <div><dt>日時・形式</dt><dd>公式LINEにてご案内します</dd></div>
+      <div><dt>主催</dt><dd>株式会社moz</dd></div>
+      <div><dt>講師</dt><dd>斎藤瑞樹（株式会社moz 代表取締役）</dd></div>
+      <div><dt>ご準備</dt><dd>メモを取れるもの</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="closing-sec" id="entry">
+  <div class="wrap">
+    <img class="big-lion rv" src="assets/lion-still.png" alt="" aria-hidden="true">
+    <h2 class="rv" style="--d:.1s"><span class="nw">まず、目の前の一人の</span><span class="nw">「ありがとう」から。</span></h2>
+    <p class="rv" style="--d:.18s"><span class="nw">講義の日時と参加方法は、</span><span class="nw">公式LINEでお知らせしています。</span></p>
+    <a class="btn btn-line rv" style="--d:.26s" href="https://lin.ee/wGe7asY" target="_blank" rel="noopener">公式LINEで案内を受け取る <span class="arrow">→</span></a>
+    <p class="en rv" style="--d:.34s">Beyond Gratitude.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-inner">
+    <a class="brand" href="https://moz-group.com/" target="_blank" rel="noopener" aria-label="株式会社moz コーポレートサイト">
+      <img src="assets/lion-mark-white.png" alt="" style="height:26px">
+      <img class="brand-text" src="assets/moz-text-white.png" alt="moz">
+    </a>
+    <nav>
+      <a href="https://moz-group.com/" target="_blank" rel="noopener">コーポレートサイト</a>
+      <a href="https://moz-group.com/about.html" target="_blank" rel="noopener">会社概要</a>
+      <a href="https://moz-group.com/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>
+      <a href="https://moz-group.com/tokushoho.html" target="_blank" rel="noopener">特定商取引法に基づく表記</a>
+    </nav>
+    <small>© 2026 moz Inc.</small>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="stickyCta">
+  <p><b>X×note 講義</b>日時は公式LINEでご案内</p>
+  <a href="https://lin.ee/wGe7asY" target="_blank" rel="noopener">LINEで受け取る</a>
+</div>
+
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+  /* ヒーローの登場 */
+  setTimeout(() => $('#hero').classList.add('go'), 60);
+
+  /* ヘッダーと下部ボタン */
+  const header = $('#header'), sticky = $('#stickyCta'), hero = $('#hero'), entry = $('#entry');
+  const onScrollUI = () => {
+    const y = scrollY;
+    header.classList.toggle('is-solid', y > 40);
+    const heroEnd = hero.offsetTop + hero.offsetHeight * 0.75;
+    const entryTop = entry.getBoundingClientRect().top;
+    sticky.classList.toggle('show', y > heroEnd && entryTop > innerHeight * 0.6);
+  };
+
+  /* 数字のカウントアップ */
+  const fmt = n => n.toLocaleString('ja-JP');
+  const fmtOku = n => {
+    const oku = Math.floor(n / 1e8), man = Math.floor((n % 1e8) / 1e4);
+    return (oku ? oku + '億' : '') + fmt(man) + '万';
+  };
+  const countUp = el => {
+    const to = +el.dataset.count, oku = el.dataset.format === 'oku';
+    if (reduce) { el.textContent = oku ? fmtOku(to) : fmt(to); return; }
+    const dur = 1800, t0 = performance.now();
+    const step = t => {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4);
+      const v = Math.round(to * e);
+      el.textContent = oku ? fmtOku(v) : fmt(v);
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  /* スクロールで現れる */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('in');
+      $$('[data-count]', en.target).forEach(countUp);
+      io.unobserve(en.target);
+    });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.01 });
+  $$('.rv, #bars, #road').forEach(el => io.observe(el));
+  setTimeout(() => $$('.hero [data-count]').forEach(countUp), 900);
+
+  /* 理念：スクロールに合わせて文字が灯る */
+  const hl = $('#hl');
+  const chars = [];
+  [...hl.childNodes].forEach(node => {
+    const gold = node.nodeType === 1;
+    const text = node.textContent;
+    const frag = document.createDocumentFragment();
+    [...text].forEach(ch => {
+      const s = document.createElement('span');
+      s.className = 'c' + (gold ? ' g' : '');
+      s.textContent = ch;
+      frag.appendChild(s); chars.push(s);
+    });
+    node.replaceWith(frag);
+  });
+  hl.setAttribute('aria-label', hl.textContent);
+
+  /* 流れ図の進行 */
+  const flow = $('#flow'), flowLine = $('.flow-line i'), flowItems = $$('#flow li');
+  /* 重なるカード */
+  const cards = $$('.stack-card');
+  const philoLion = $('#philoLion');
+
+  const onScroll = () => {
+    onScrollUI();
+    const vh = innerHeight;
+
+    // 理念の文字
+    const r = hl.getBoundingClientRect();
+    const p = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+    const lit = Math.round(chars.length * p);
+    chars.forEach((c, i) => c.classList.toggle('on', i < lit));
+
+    // 理念のライオン（ゆっくりした視差）
+    const pr = philoLion.parentElement.getBoundingClientRect();
+    if (pr.bottom > 0 && pr.top < vh) philoLion.style.transform = `translateY(${(pr.top) * -0.12}px) rotate(${pr.top * 0.01}deg)`;
+
+    // 流れ図
+    const fr = flow.getBoundingClientRect();
+    const fp = Math.min(1, Math.max(0, (vh * 0.6 - fr.top) / fr.height));
+    flowLine.style.setProperty('--p', fp);
+    flowItems.forEach(li => li.classList.toggle('on', li.getBoundingClientRect().top < vh * 0.6));
+
+    // カードが重なるとき、奥のカードを少し縮める
+    if (!reduce) cards.forEach((c, i) => {
+      const next = cards[i + 1];
+      if (!next) return;
+      const cr = c.getBoundingClientRect(), nr = next.getBoundingClientRect();
+      const overlap = Math.min(1, Math.max(0, (cr.bottom - nr.top) / cr.height));
+      c.style.transform = `scale(${1 - overlap * 0.06})`;
+      c.style.filter = `brightness(${1 - overlap * 0.35})`;
+    });
+  };
+  let ticking = false;
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { onScroll(); ticking = false; }); } }, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  /* アカウント別の切り替えとグラフ */
+  const DATA = {
+    A: { sales: 132308298, imp: 5011395, pv: 2423521, like: 39960, cmt: 193, start: [2021, 5],
+         k: [30,37,68,53,47,72,95,87,98,118,53,30,53,58,52,58,52,87,87,42,107,28,52,46,40,55,42,45,29,56,65,61,58,35,80,96,122,142,104,97,106,98,147,180,209,141,127,136,166,128,106,83,82,66,65,47,49,43,54,32,29,26,30,30,32,23,29,2] },
+    B: { sales: 117442464, imp: 2898601, pv: 1166408, like: 21157, cmt: 55, start: [2022, 12],
+         k: [0,3,1,12,22,18,7,6,15,8,28,47,141,133,77,67,81,133,79,64,90,71,78,76,108,86,66,67,46,130,64,66,60,60,46,45,42,47,48,38,18,47,110,112,90,74,68,69] },
+    C: { sales: 19590980, imp: 899621, pv: 493710, like: 3892, cmt: 84, start: [2022, 5],
+         k: [4,66,48,21,93,13,1,1,0,0,0,8,10,2,7,7,6,9,3,29,52,19,14,10,6,24,28,3,29,14,30,26,64,24,29,35,59,28,16,11,2,1,1,1,1,2,1,0,1,1,1,2,1,1,0] },
+    D: { sales: 11365320, imp: 211095, pv: 280588, like: 1950, cmt: 8 },
+    E: { sales: 10793480, imp: 575961, pv: 395633, like: 1817, cmt: 5 },
+  };
+  const man = k => (k / 10).toFixed(k >= 1000 ? 0 : 1).replace(/\.0$/, '') + '万';  // k は千単位
+  const ym = (st, i) => { const t = st[0] * 12 + st[1] - 1 + i; return [Math.floor(t / 12), t % 12 + 1]; };
+  const exChart = $('#exChart'), exRead = $('#exRead');
+  let current = 'A';
+
+  function drawChart(id) {
+    const d = DATA[id];
+    exChart.classList.remove('drawn');
+    if (!d.k) {
+      exChart.innerHTML = '<p class="ex-empty">月ごとの推移は、<br>ACCOUNT A〜C のみ掲載しています。</p>';
+      exRead.textContent = '';
+      return;
+    }
+    const W = Math.max(280, exChart.clientWidth), H = Math.round(Math.min(300, Math.max(190, W * 0.56)));
+    const padL = 34, padR = 4, padT = 10, padB = 22;
+    const pw = W - padL - padR, ph = H - padT - padB;
+    const max = Math.max(...d.k);
+    const step = max > 150 ? 100 : max > 60 ? 50 : 20;          // 千単位
+    const top = Math.ceil(max / step) * step;
+    const n = d.k.length, slot = pw / n, bw = Math.max(1.5, slot * 0.7);
+    const y = v => padT + ph - (v / top) * ph;
+    const peakI = d.k.indexOf(max);
+    let g = '';
+    for (let v = 0; v <= top; v += step) {
+      g += `<line class="grid" x1="${padL}" x2="${W - padR}" y1="${y(v)}" y2="${y(v)}"/>`;
+      g += `<text x="${padL - 6}" y="${y(v) + 3.5}" text-anchor="end">${v === 0 ? '0' : man(v)}</text>`;
+    }
+    let bars = '';
+    d.k.forEach((v, i) => {
+      const x = padL + i * slot + (slot - bw) / 2, h = Math.max(0.5, ph * v / top);
+      bars += `<rect class="bar${i === peakI ? ' peak' : ''}" x="${x.toFixed(1)}" y="${(padT + ph - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" style="transition-delay:${Math.min(i * 10, 600)}ms"/>`;
+      const [yy, mm] = ym(d.start, i);
+      if (mm === 1) bars += `<text x="${padL + i * slot + slot / 2}" y="${H - 6}" text-anchor="middle">${yy}</text>`;
+    });
+    exChart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="ACCOUNT ${id} の月ごとのインプレッション。最多は${ym(d.start, peakI).join('年')}月の約${man(max)}">${g}${bars}<line class="guide" y1="${padT}" y2="${padT + ph}" x1="-10" x2="-10"/></svg>`;
+    const setRead = i => { const [yy, mm] = ym(d.start, i); exRead.textContent = `${yy}年${mm}月　約${man(d.k[i])}${i === peakI ? '（最多）' : ''}`; };
+    setRead(peakI);
+    const svg = exChart.querySelector('svg'), guide = svg.querySelector('.guide'), rects = [...svg.querySelectorAll('.bar')];
+    const pick = e => {
+      const r = svg.getBoundingClientRect();
+      const x = (e.clientX - r.left) * (W / r.width);
+      const i = Math.min(n - 1, Math.max(0, Math.floor((x - padL) / slot)));
+      const cx = padL + i * slot + slot / 2;
+      guide.setAttribute('x1', cx); guide.setAttribute('x2', cx); guide.classList.add('on');
+      rects.forEach((b, j) => b.classList.toggle('dim', j !== i));
+      setRead(i);
+    };
+    const leave = () => { guide.classList.remove('on'); rects.forEach(b => b.classList.remove('dim')); setRead(peakI); };
+    svg.addEventListener('pointermove', pick);
+    svg.addEventListener('pointerdown', pick);
+    svg.addEventListener('pointerleave', leave);
+    requestAnimationFrame(() => requestAnimationFrame(() => exChart.classList.add('drawn')));
+  }
+
+  function renderAccount(id) {
+    const d = DATA[id];
+    $('#exName').textContent = 'ACCOUNT ' + id;
+    $('#exSales').textContent = fmt(d.sales);
+    $('#exKpis').innerHTML = [['インプレッション', d.imp], ['ページビュー', d.pv], ['スキ', d.like], ['コメント', d.cmt]]
+      .map(([k, v]) => `<div><dt>${k}</dt><dd>${fmt(v)}</dd></div>`).join('');
+    const pvRate = d.pv / d.imp * 100, likeRate = d.like / d.pv * 100, yen = d.sales / d.pv;
+    $('#exRatios').innerHTML = `
+      <li><span>ページまで来た割合<small>PV ÷ インプレッション</small></span><b>${pvRate.toFixed(1)}%</b><span class="meter"><i style="--w:${Math.min(100, pvRate)}%"></i></span></li>
+      <li><span>スキを押した割合<small>スキ ÷ PV</small></span><b>${likeRate.toFixed(2)}%</b><span class="meter"><i style="--w:${Math.min(100, likeRate * 40)}%"></i></span></li>
+      <li><span>1ページビューあたりの売上<small>売上 ÷ PV</small></span><b>${yen.toFixed(1)}円</b><span class="meter"><i style="--w:${Math.min(100, yen)}%"></i></span></li>`;
+    drawChart(id);
+  }
+
+  $$('.ex-tab').forEach(t => t.addEventListener('click', () => {
+    if (t.dataset.id === current) return;
+    current = t.dataset.id;
+    $$('.ex-tab').forEach(o => o.setAttribute('aria-selected', String(o === t)));
+    const go = () => renderAccount(current);
+    if (document.startViewTransition && !reduce) document.startViewTransition(go); else go();
+  }));
+  $('.ex-tabs').addEventListener('keydown', e => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    const tabs = $$('.ex-tab'), i = tabs.findIndex(t => t.dataset.id === current);
+    const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    next.focus(); next.click();
+  });
+  renderAccount('A');
+  const chartIO = new IntersectionObserver(([en]) => { if (en.isIntersecting) { drawChart(current); chartIO.disconnect(); } }, { threshold: 0.3 });
+  chartIO.observe(exChart);
+  let rw = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== rw) { rw = innerWidth; drawChart(current); } });
+
+  /* 1PVあたりの売上（高い順） */
+  const per = Object.entries(DATA).map(([id, d]) => [id, d.sales / d.pv]).sort((a, b) => b[1] - a[1]);
+  $('#perpvList').innerHTML = per.map(([id, v], i) =>
+    `<li class="${i === 0 ? 'top' : ''}"><span class="n">${id}</span><span class="t"><i style="--w:${(v / per[0][1] * 100).toFixed(1)}%;--d:${i * 0.1}s"></i></span><span class="v">${v.toFixed(1)}円</span></li>`).join('');
+
+  /* FAQ：一つ開いたら他は閉じる */
+  $$('.faq details').forEach(d => d.addEventListener('toggle', () => {
+    if (d.open) $$('.faq details').forEach(o => { if (o !== d) o.open = false; });
+  }));
+})();
+</script>
+
+<!-- 立体ライオン（コーポレートサイトと同じモデル）。WebGLが使えない環境では静止画を表示 -->
+<script type="module">
+const stage = document.getElementById('heroStage');
+const fallback = () => stage.classList.add('no-gl');
+try {
+  const THREE = await import('three');
+  const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+  const { MeshoptDecoder } = await import('three/addons/libs/meshopt_decoder.module.js');
+  const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const canvas = renderer.domElement;
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', 'mozのライオン。ドラッグで回転できます');
+  canvas.style.touchAction = 'pan-y';   // 縦スクロールは邪魔しない
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 1.4;
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(2.5, 3, 4); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xE8C894, 2.0); rim.position.set(-3, 1, -3); scene.add(rim);
+  const pivot = new THREE.Group(); scene.add(pivot);
+
+  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('assets/lion.glb');
+  const model = gltf.scene;
+  const mat = new THREE.MeshPhysicalMaterial({ color: 0x26262d, metalness: 0.3, roughness: 0.26, clearcoat: 1, clearcoatRoughness: 0.1 });
+  model.traverse(o => { if (o.isMesh) o.material = mat; });
+  const box = new THREE.Box3().setFromObject(model);
+  const size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
+  model.position.sub(center);
+  const wrapG = new THREE.Group(); wrapG.add(model); wrapG.scale.setScalar(3.0 / Math.max(size.x, size.y, size.z));
+  pivot.add(wrapG);
+  stage.prepend(canvas);
+
+  const resize = () => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.position.set(0, 0, 3.4 / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * Math.min(1, camera.aspect)));
+    camera.updateProjectionMatrix();
+  };
+  resize();
+  new ResizeObserver(resize).observe(stage);
+
+  // 操作：ドラッグで回す／スクロールで少し振り向く／ふわっと浮く
+  let rotY = -1.0, vel = 0, dragging = false, lastX = 0, visible = true;
+  canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; vel = 0; stage.classList.add('touched'); });
+  addEventListener('pointermove', e => { if (!dragging) return; vel = (e.clientX - lastX) * 0.012; lastX = e.clientX; rotY += vel; });
+  const end = () => { dragging = false; };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) loop(); }).observe(stage);
+
+  const t0 = performance.now();
+  let raf = 0;
+  function loop() {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function tick(t) {
+      if (!visible) return;
+      if (!dragging) { rotY += vel; vel *= 0.94; }
+      const s = (t - t0) / 1000;
+      const scrollTurn = Math.min(scrollY, innerHeight) * 0.0016;
+      pivot.rotation.set(reduce ? 0 : Math.sin(s * 0.6) * 0.05, rotY + scrollTurn + (reduce ? 0 : Math.sin(s * 0.4) * 0.12), 0);
+      pivot.position.y = reduce ? 0 : Math.sin(s * 0.9) * 0.06;
+      renderer.render(scene, camera);
+      raf = requestAnimationFrame(tick);
+    });
+  }
+  // 登場：少し奥から近づく
+  pivot.scale.setScalar(0.86);
+  const intro = t => { const p = Math.min(1, (performance.now() - t0) / 1400); pivot.scale.setScalar(0.86 + 0.14 * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(intro); };
+  requestAnimationFrame(intro);
+  loop();
+} catch (err) {
+  console.warn('lion 3D fallback:', err);
+  fallback();
+}
+</script>
+</body>
+</html>
